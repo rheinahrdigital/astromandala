@@ -1,0 +1,749 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #F8F6F0;
+  --foreground: #1A2238;
+  --card: #ffffff;
+  --card-foreground: #1A2238;
+  --popover: #ffffff;
+  --popover-foreground: #1A2238;
+  --primary: #1A2238;
+  --primary-foreground: #F8F6F0;
+  --secondary: #3A3D5C;
+  --secondary-foreground: #F8F6F0;
+  --muted: #B8A1DD;
+  --muted-foreground: #3A3D5C;
+  --accent: #F4E4A6;
+  --accent-foreground: #1A2238;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(26, 34, 56, 0.1);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #F6C177;
+  --chart-1: #F4E4A6;
+  --chart-2: #6BA292;
+  --chart-3: #B8A1DD;
+  --chart-4: #F6C177;
+  --chart-5: #3A3D5C;
+  --radius: 0.625rem;
+  
+  /* Brand-specific colors */
+  --cosmic-blue: #1A2238;
+  --celestial-gold: #F4E4A6;
+  --gold-warm: #F6C177;
+  --mystic-indigo: #3A3D5C;
+  --soft-lavender: #B8A1DD;
+  --warm-white: #F8F6F0;
+  --sage-green: #6BA292;
+  
+  /* Hero background mesh colors */
+  --cosmic-deep-1: #020615;
+  --cosmic-deep-2: #091535;
+  --cosmic-deep-3: #0C244C;
+  --cosmic-deep-4: #195295;
+}
+
+.dark {
+  --background: #1A2238;
+  --foreground: #F8F6F0;
+  --card: #3A3D5C;
+  --card-foreground: #F8F6F0;
+  --popover: #3A3D5C;
+  --popover-foreground: #F8F6F0;
+  --primary: #F4E4A6;
+  --primary-foreground: #1A2238;
+  --secondary: #B8A1DD;
+  --secondary-foreground: #1A2238;
+  --muted: #3A3D5C;
+  --muted-foreground: #B8A1DD;
+  --accent: #F6C177;
+  --accent-foreground: #1A2238;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(184, 161, 221, 0.2);
+  --input: #3A3D5C;
+  --ring: #F6C177;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Brand colors */
+  --color-cosmic-blue: var(--cosmic-blue);
+  --color-celestial-gold: var(--celestial-gold);
+  --color-gold-warm: var(--gold-warm);
+  --color-mystic-indigo: var(--mystic-indigo);
+  --color-soft-lavender: var(--soft-lavender);
+  --color-warm-white: var(--warm-white);
+  --color-sage-green: var(--sage-green);
+  
+  /* Mesh gradient colors */
+  --color-cosmic-deep-1: var(--cosmic-deep-1);
+  --color-cosmic-deep-2: var(--cosmic-deep-2);
+  --color-cosmic-deep-3: var(--cosmic-deep-3);
+  --color-cosmic-deep-4: var(--cosmic-deep-4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    cursor: none;
+  }
+}
+
+/**
+ * Base typography with brand-appropriate fonts
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.2;
+      font-family: 'Playfair Display', 'EB Garamond', serif;
+    }
+
+    h2 {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.3;
+      font-family: 'Playfair Display', 'EB Garamond', serif;
+    }
+
+    h3 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      font-family: 'Playfair Display', 'EB Garamond', serif;
+    }
+
+    h4 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      font-family: 'Playfair Display', 'EB Garamond', serif;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      font-family: 'Montserrat', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      font-family: 'Montserrat', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Cosmic Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes aha-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes constellation-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes gentle-drift {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  25% {
+    transform: translateX(10px) translateY(-5px);
+  }
+  50% {
+    transform: translateX(-5px) translateY(-10px);
+  }
+  75% {
+    transform: translateX(-10px) translateY(5px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ethereal-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(244, 228, 166, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(244, 228, 166, 0.2), 0 0 60px rgba(184, 161, 221, 0.1);
+  }
+}
+
+@keyframes magical-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(360deg);
+  }
+}
+
+@keyframes soft-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes smash-gradient-shift {
+  0%, 100% {
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+  25% {
+    background-position: 50% 50%, 25% 75%, 75% 25%, 100% 0%, 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%, 50% 50%, 0% 100%, 75% 25%, 0% 0%;
+  }
+  75% {
+    background-position: 50% 0%, 75% 25%, 25% 75%, 0% 100%, 0% 0%;
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes constellation-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes gentle-drift {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  25% {
+    transform: translateX(10px) translateY(-5px);
+  }
+  50% {
+    transform: translateX(-5px) translateY(-10px);
+  }
+  75% {
+    transform: translateX(-10px) translateY(5px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ethereal-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(244, 228, 166, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(244, 228, 166, 0.2), 0 0 60px rgba(184, 161, 221, 0.1);
+  }
+}
+
+@keyframes magical-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(360deg);
+  }
+}
+
+@keyframes soft-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Custom utilities for brand elements */
+@layer utilities {
+  .cosmic-gradient {
+    background: linear-gradient(135deg, var(--cosmic-blue) 0%, var(--mystic-indigo) 50%, var(--cosmic-blue) 100%);
+  }
+  
+  .gold-gradient {
+    background: linear-gradient(135deg, var(--celestial-gold) 0%, var(--gold-warm) 100%);
+  }
+  
+  .mandala-pattern {
+    background-image: radial-gradient(circle at center, rgba(244, 228, 166, 0.1) 0%, transparent 50%);
+  }
+
+  /* Cosmic Mesh Gradient - Hero Background Inspired */
+  .cosmic-mesh-gradient {
+    background: 
+      radial-gradient(circle at 20% 20%, var(--cosmic-deep-1) 0%, transparent 40%),
+      radial-gradient(circle at 80% 30%, var(--cosmic-deep-2) 0%, transparent 45%),
+      radial-gradient(circle at 40% 70%, var(--cosmic-deep-3) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, var(--cosmic-deep-4) 0%, transparent 35%),
+      radial-gradient(circle at 10% 90%, var(--cosmic-deep-2) 0%, transparent 40%),
+      radial-gradient(circle at 60% 10%, var(--cosmic-deep-1) 0%, transparent 45%),
+      radial-gradient(circle at 30% 40%, var(--cosmic-deep-4) 0%, transparent 30%),
+      var(--cosmic-deep-1);
+    background-size: 
+      100% 100%,
+      120% 120%,
+      90% 90%,
+      110% 110%,
+      95% 95%,
+      105% 105%,
+      80% 80%,
+      100% 100%;
+  }
+
+  /* Smash Gradient - Dramatic High-Contrast Background */
+  .smash-gradient {
+    background: 
+      conic-gradient(from 0deg at 25% 25%, 
+        var(--cosmic-deep-1) 0deg, 
+        var(--cosmic-deep-4) 45deg, 
+        var(--cosmic-deep-2) 90deg, 
+        var(--cosmic-deep-3) 135deg, 
+        var(--cosmic-deep-1) 180deg, 
+        var(--cosmic-deep-4) 225deg, 
+        var(--cosmic-deep-2) 270deg, 
+        var(--cosmic-deep-3) 315deg, 
+        var(--cosmic-deep-1) 360deg
+      ),
+      radial-gradient(ellipse at 80% 20%, var(--cosmic-deep-4) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, var(--cosmic-deep-3) 0%, transparent 70%),
+      radial-gradient(circle at 60% 60%, var(--cosmic-deep-2) 0%, transparent 50%),
+      linear-gradient(135deg, 
+        var(--cosmic-deep-1) 0%, 
+        var(--cosmic-deep-2) 25%, 
+        var(--cosmic-deep-4) 50%, 
+        var(--cosmic-deep-3) 75%, 
+        var(--cosmic-deep-1) 100%
+      );
+    background-size: 
+      300% 300%,
+      150% 150%,
+      200% 200%,
+      180% 180%,
+      100% 100%;
+    background-blend-mode: multiply, screen, overlay, soft-light, normal;
+  }
+
+  /* Sacred Geometry Patterns */
+  .sacred-geometry {
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(244, 228, 166, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(184, 161, 221, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 25% 75%, rgba(107, 162, 146, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(244, 228, 166, 0.1) 0%, transparent 50%);
+  }
+
+  .constellation-pattern {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, rgba(244, 228, 166, 0.4), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(244, 228, 166, 0.3), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(244, 228, 166, 0.5), transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(244, 228, 166, 0.3), transparent),
+      radial-gradient(2px 2px at 160px 30px, rgba(244, 228, 166, 0.4), transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  .astrological-chart {
+    background-image: 
+      conic-gradient(from 0deg at 50% 50%, 
+        transparent 0deg, 
+        rgba(244, 228, 166, 0.1) 30deg, 
+        transparent 60deg, 
+        rgba(184, 161, 221, 0.1) 90deg, 
+        transparent 120deg,
+        rgba(244, 228, 166, 0.1) 150deg,
+        transparent 180deg,
+        rgba(107, 162, 146, 0.1) 210deg,
+        transparent 240deg,
+        rgba(244, 228, 166, 0.1) 270deg,
+        transparent 300deg,
+        rgba(184, 161, 221, 0.1) 330deg,
+        transparent 360deg
+      );
+  }
+
+  .cosmic-rays {
+    background-image: 
+      linear-gradient(45deg, transparent 30%, rgba(244, 228, 166, 0.1) 50%, transparent 70%),
+      linear-gradient(-45deg, transparent 30%, rgba(244, 228, 166, 0.1) 50%, transparent 70%),
+      linear-gradient(135deg, transparent 30%, rgba(184, 161, 221, 0.1) 50%, transparent 70%),
+      linear-gradient(-135deg, transparent 30%, rgba(184, 161, 221, 0.1) 50%, transparent 70%);
+  }
+
+  /* Magical Background Decorations */
+  .floating-sparkles {
+    background-image:
+      radial-gradient(1px 1px at 15% 25%, rgba(244, 228, 166, 0.6), transparent),
+      radial-gradient(1px 1px at 85% 35%, rgba(184, 161, 221, 0.5), transparent),
+      radial-gradient(0.5px 0.5px at 45% 65%, rgba(244, 228, 166, 0.7), transparent),
+      radial-gradient(1px 1px at 25% 85%, rgba(107, 162, 146, 0.4), transparent),
+      radial-gradient(0.5px 0.5px at 75% 75%, rgba(244, 228, 166, 0.5), transparent),
+      radial-gradient(1px 1px at 55% 15%, rgba(184, 161, 221, 0.6), transparent);
+    background-size: 300px 300px, 250px 250px, 400px 400px, 350px 350px, 200px 200px, 300px 300px;
+    background-repeat: repeat;
+    animation: gentle-drift 15s ease-in-out infinite;
+  }
+
+  .ethereal-orbs {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(244, 228, 166, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(184, 161, 221, 0.06) 0%, transparent 35%),
+      radial-gradient(circle at 30% 80%, rgba(107, 162, 146, 0.05) 0%, transparent 30%),
+      radial-gradient(circle at 70% 70%, rgba(244, 228, 166, 0.07) 0%, transparent 45%),
+      radial-gradient(circle at 10% 60%, rgba(184, 161, 221, 0.04) 0%, transparent 25%);
+    background-size: 500px 500px, 400px 400px, 600px 600px, 450px 450px, 350px 350px;
+    animation: soft-pulse 20s ease-in-out infinite;
+  }
+
+  .magical-mist {
+    background: 
+      linear-gradient(45deg, transparent 20%, rgba(244, 228, 166, 0.03) 50%, transparent 80%),
+      linear-gradient(-45deg, transparent 30%, rgba(184, 161, 221, 0.02) 60%, transparent 90%),
+      linear-gradient(135deg, transparent 25%, rgba(107, 162, 146, 0.025) 55%, transparent 85%);
+    background-size: 800px 800px, 600px 600px, 700px 700px;
+    animation: soft-shimmer 25s ease-in-out infinite;
+  }
+
+  .gentle-aurora {
+    background-image: 
+      linear-gradient(120deg, 
+        transparent 0%, 
+        rgba(244, 228, 166, 0.04) 20%, 
+        rgba(184, 161, 221, 0.03) 40%, 
+        rgba(107, 162, 146, 0.025) 60%, 
+        rgba(244, 228, 166, 0.02) 80%, 
+        transparent 100%
+      );
+    background-size: 100% 200%;
+    animation: soft-shimmer 30s ease-in-out infinite;
+  }
+
+  .cosmic-whispers {
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(244, 228, 166, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 30%, rgba(184, 161, 221, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 30% 90%, rgba(107, 162, 146, 0.03) 0%, transparent 70%),
+      radial-gradient(ellipse at 80% 80%, rgba(244, 228, 166, 0.04) 0%, transparent 55%);
+    background-size: 600px 300px, 500px 250px, 700px 350px, 550px 275px;
+    animation: gentle-drift 40s ease-in-out infinite reverse;
+  }
+
+  /* Animation Classes */
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .animate-aha-flash {
+    animation: aha-flash 2s ease-out infinite;
+  }
+
+  .animate-orbit {
+    animation: orbit 30s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-constellation-twinkle {
+    animation: constellation-twinkle 4s ease-in-out infinite;
+  }
+
+  .animate-gentle-drift {
+    animation: gentle-drift 15s ease-in-out infinite;
+  }
+
+  .animate-soft-pulse {
+    animation: soft-pulse 8s ease-in-out infinite;
+  }
+
+  .animate-ethereal-glow {
+    animation: ethereal-glow 12s ease-in-out infinite;
+  }
+
+  .animate-magical-sparkle {
+    animation: magical-sparkle 4s ease-in-out infinite;
+  }
+
+  /* Cosmic Borders and Dividers */
+  .cosmic-border {
+    border-image: linear-gradient(90deg, 
+      transparent, 
+      rgba(244, 228, 166, 0.5), 
+      rgba(184, 161, 221, 0.5), 
+      rgba(244, 228, 166, 0.5), 
+      transparent
+    ) 1;
+  }
+
+  .mandala-border {
+    position: relative;
+  }
+
+  .mandala-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    background: conic-gradient(from 0deg, 
+      rgba(244, 228, 166, 0.3), 
+      rgba(184, 161, 221, 0.3), 
+      rgba(107, 162, 146, 0.3), 
+      rgba(244, 228, 166, 0.3)
+    );
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+  }
+
+  /* Interactive Elements */
+  .cosmic-hover {
+    transition: all 0.3s ease;
+  }
+
+  .cosmic-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(244, 228, 166, 0.2);
+  }
+
+  /* Magical Cursor Effects */
+  .magical-cursor-active {
+    cursor: none;
+  }
+
+  .magical-cursor-active button,
+  .magical-cursor-active a,
+  .magical-cursor-active [role="button"] {
+    cursor: none;
+  }
+
+  /* Font utilities */
+  .font-playfair {
+    font-family: 'Playfair Display', 'EB Garamond', serif;
+  }
+
+  .font-montserrat {
+    font-family: 'Montserrat', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .magical-hover-glow {
+    transition: all 0.3s ease;
+  }
+
+  .magical-hover-glow:hover {
+    box-shadow: 
+      0 0 20px rgba(244, 228, 166, 0.3),
+      0 0 40px rgba(244, 228, 166, 0.2),
+      0 0 60px rgba(244, 228, 166, 0.1);
+  }
+
+  .aha-moment {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aha-moment::after {
+    content: '✨';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 2rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .aha-moment:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    animation: aha-flash 1s ease-out;
+  }
+}
+
+@layer base {
+  button,
+  [role="button"],
+  .btn {
+    font-family: 'Montserrat', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+}
